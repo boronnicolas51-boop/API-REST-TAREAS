@@ -1,60 +1,103 @@
-class Api::V1::TareasController < ApplicationController
-  # GET: listar tareas
-  def index
-    @tareas = Tarea.all
 
+class Api::V1::TareasController < ApplicationController
+
+  before_action :authenticate_user!
+  before_action :set_tarea, only: [:show, :update, :destroy]
+
+  # GET: listar tareas propias
+  def index
+    @tareas = current_user.tareas
+
+    # Filtrar por estado
     if params[:estado].present?
       @tareas = @tareas.where(estado: params[:estado])
     end
 
-    render json: @tareas, status: :ok
+    # Filtrar por prioridad
+    if params[:prioridad].present?
+      @tareas = @tareas.where(prioridad: params[:prioridad])
+    end
+
+    # Filtrar por fecha inicial
+    if params[:fecha_desde].present?
+      @tareas = @tareas.where("fecha_limite >= ?", params[:fecha_desde])
+    end
+
+    # Filtrar por fecha final
+    if params[:fecha_hasta].present?
+      @tareas = @tareas.where("fecha_limite <= ?", params[:fecha_hasta])
+    end
+
+    # Ordenar por fecha de creación
+    @tareas = @tareas.order(created_at: :desc)
+
+    # Paginación
+    pagina = [params.fetch(:page, 1).to_i, 1].max
+    por_pagina = params.fetch(:per_page, 10).to_i.clamp(1, 100)
+
+    total = @tareas.count
+    total_paginas = (total.to_f / por_pagina).ceil
+
+    @tareas = @tareas.offset((pagina - 1) * por_pagina).limit(por_pagina)
+
+    render json: {
+      tareas: @tareas,
+      paginacion: {
+        pagina_actual: pagina,
+        por_pagina: por_pagina,
+        total_tareas: total,
+        total_paginas: total_paginas
+      }
+    }, status: :ok
   end
 
-  # GET: consultar una tarea
+  # GET: consultar una tarea propia
   def show
-    puts "ENTRO A LA FUNNCION"
-    @tarea = Tarea.find(params[:id])
     render json: @tarea, status: :ok
   end
 
-  # POST: crear tarea
+  # POST: crear tarea propia
   def create
-    @tarea = Tarea.new(tarea_params)
+    @tarea = current_user.tareas.new(tarea_params)
 
     if @tarea.save
       render json: @tarea, status: :created
     else
-      render json: { errores: @tarea.errors.full_messages },
-             status: :unprocessable_entity
+      render json: {
+        errores: @tarea.errors.full_messages
+      }, status: :unprocessable_entity
     end
   end
 
-  # PUT: actualizar tarea
+  # PUT: actualizar tarea propia
   def update
-    puts "ENTRO A LA FUNCION PUT"
-    @tarea = Tarea.find(params[:id])
     if @tarea.update(tarea_params)
       render json: @tarea, status: :ok
     else
-      render json: { errores: @tarea.errors.full_messages },
-             status: :unprocessable_entity
+      render json: {
+        errores: @tarea.errors.full_messages
+      }, status: :unprocessable_entity
     end
   end
 
-  # DELETE: eliminar tarea
+  # DELETE: eliminar tarea propia
   def destroy
-    puts "ENTRO A LA FUNCION DELETE"
-    @tarea = Tarea.find(params[:id])
     @tarea.destroy
-    render json: { message: 'Tarea eliminada correctamente' }, status: :accepted
+
+    render json: {
+      mensaje: "Tarea eliminada correctamente"
+    }, status: :ok
   end
 
-    
-    def saludar
-        render json: { message: '¡Hola desde la API!' }, status: :ok
-    end
+  private
 
-  private                                                             
+  def set_tarea
+    @tarea = current_user.tareas.find(params[:id])
+  rescue ActiveRecord::RecordNotFound
+    render json: {
+      error: "Tarea no encontrada"
+    }, status: :not_found
+  end
 
   def tarea_params
     params.require(:tarea).permit(

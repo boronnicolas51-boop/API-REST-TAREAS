@@ -1,0 +1,224 @@
+{
+  "info": {
+    "_postman_id": "a080a708-5134-473b-83b2-48c3c358b3e7",
+    "name": "Tareas_Completa",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60381593",
+    "_collection_link": "https://go.postman.co/collection/60381593-a080a708-5134-473b-83b2-48c3c358b3e7?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "ver estado de tarea",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/v1/tareas?estado=pendiente",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "v1",
+            "tareas"
+          ],
+          "query": [
+            {
+              "key": "estado",
+              "value": "pendiente"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "insertar tarea",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": " {\r\n\r\n    \"titulo\": \"Estudiar italiano\",\r\n    \"descripcion\": \"verbos\",\r\n    \"estado\": \"pendiente\",\r\n    \"prioridad\": \"alta\",\r\n    \"fecha_limite\": \"28-11-2026\"\r\n    }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/v1/tareas",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "v1",
+            "tareas"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "eliminar tareas",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/v1/tareas/13",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "v1",
+            "tareas",
+            "13"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Obtener todas las tareaa",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/v1/tareas",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "v1",
+            "tareas"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "actualizar tareas",
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": " {\r\n\r\n    \"titulo\": \"Estudiar ciencias\",\r\n    \"descripcion\": \"virus\",\r\n    \"estado\": \"pendiente\",\r\n    \"prioridad\": \"baja\",\r\n    \"fecha_limite\": \"28-11-2026\"\r\n    }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/v1/tareas/13",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "v1",
+            "tareas",
+            "13"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "obtener solo una tarea",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/v1/tareas/13",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "v1",
+            "tareas",
+            "13"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "usuarios",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"usuario\": {\r\n    \"nombre\": \"Segundo Usuario\",\r\n    \"correo\": \"segundo@api.com\",\r\n    \"password\": \"123456\",\r\n    \"password_confirmation\": \"123456\"\r\n  }\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/v1/usuarios",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "v1",
+            "usuarios"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "accesos",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"correo\": \"prueba4@api.com\",\r\n  \"password\": \"123456\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/v1/login",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "v1",
+            "login"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
