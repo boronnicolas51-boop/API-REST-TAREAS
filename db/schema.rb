@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_25_153028) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_02_223349) do
   create_table "tareas", charset: "utf8mb4", collation: "utf8mb4_general_ci", force: :cascade do |t|
     t.string "titulo"
     t.datetime "created_at", null: false
@@ -19,5 +19,18 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_25_153028) do
     t.string "estado"
     t.string "prioridad"
     t.date "fecha_limite"
+    t.bigint "usuario_id"
+    t.index ["usuario_id"], name: "index_tareas_on_usuario_id"
   end
+
+  create_table "usuarios", charset: "utf8mb4", collation: "utf8mb4_general_ci", force: :cascade do |t|
+    t.string "nombre"
+    t.string "correo"
+    t.string "password_digest"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["correo"], name: "index_usuarios_on_correo", unique: true
+  end
+
+  add_foreign_key "tareas", "usuarios"
 end

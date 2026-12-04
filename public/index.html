@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+    <title>API de Tareas</title>
+</head>
+<body>
+
+    <main class="container">
+        <h1>API de Tareas</h1>
+
+        <!-- MENU DE PESTAÑAS -->
+        <div class="radio-inputs">
+
+            <!-- INICIO -->
+            <label class="radio">
+                <input type="radio" name="menu" checked>
+                <div class="name">
+                    <span class="pre-name"></span>
+                    <span>Inicio</span>
+                    <span class="pos-name"></span>
+                </div>
+
+                <div class="content">
+                    <div class="inicio-dashboard">
+                        <h3>Panel General</h3>
+                        <p>Estas son las estadísticas actuales de tus tareas</p>
+
+                        <div class="estadisticas">
+                            <div class="tarjeta">
+                                <h4>Total de tareas</h4>
+                                <p id="total-tareas">0</p>
+                            </div>
+
+                            <div class="tarjeta">
+                                <h4>Pendientes</h4>
+                                <p id="total-pendientes">0</p>
+                            </div>
+
+                            <div class="tarjeta">
+                                <h4>En progreso</h4>
+                                <p id="total-progreso">0</p>
+                            </div>
+
+                            <div class="tarjeta">
+                                <h4>Completadas</h4>
+                                <p id="total-completadas">0</p>
+                            </div>
+                        </div>
+
+                        <p id="mensaje-api" class="estado-conexion">Conectando con el servidor...</p>
+                    </div>
+                </div>
+            </label>
+
+            <!-- CREAR TAREA -->
+            <label class="radio">
+                <input type="radio" name="menu">
+                <div class="name">
+                    <span class="pre-name"></span>
+                    <span>Crear tarea</span>
+                    <span class="pos-name"></span>
+                </div>
+                <div class="content">
+                    <div class="panel-seccion">
+                        <h3>Crear tarea</h3>
+                        <p>Aquí podrás registrar nuevas tareas.</p>
+                    </div>
+                </div>
+            </label>
+
+            <!-- BUSCAR TAREA -->
+            <label class="radio">
+                <input type="radio" name="menu">
+                <div class="name">
+                    <span class="pre-name"></span>
+                    <span>Buscar tarea</span>
+                    <span class="pos-name"></span>
+                </div>
+                <div class="content">
+                    <div class="panel-seccion">
+                        <h3>Buscar tarea</h3>
+                        <p>Aquí podrás consultar las tareas registradas.</p>
+                    </div>
+                </div>
+            </label>
+
+            <!-- ACTUALIZAR TAREA -->
+            <label class="radio">
+                <input type="radio" name="menu">
+                <div class="name">
+                    <span class="pre-name"></span>
+                    <span>Actualizar tarea</span>
+                    <span class="pos-name"></span>
+                </div>
+                <div class="content">
+                    <div class="panel-seccion">
+                        <h3>Actualizar tarea</h3>
+                        <p>Aquí podrás modificar las tareas existentes.</p>
+                    </div>
+                </div>
+            </label>
+
+            <!-- ELIMINAR TAREA -->
+            <label class="radio">
+                <input type="radio" name="menu">
+                <div class="name">
+                    <span class="pre-name"></span>
+                    <span>Eliminar tarea</span>
+                    <span class="pos-name"></span>
+                </div>
+                <div class="content">
+                    <div class="panel-seccion">
+                        <h3>Eliminar tarea</h3>
+                        <p>Aquí podrás eliminar las tareas registradas.</p>
+                    </div>
+                </div>
+            </label>
+
+        </div>
+    </main>
+
+    <!-- Asegúrate de que el nombre coincida con tu archivo JS -->
+    <script src="script.js"></script>
+</body>
+</html>
